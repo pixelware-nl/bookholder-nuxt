@@ -1,23 +1,16 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['./app/assets/css/tailwind.css'],
-
+  modules: ['@nuxt/eslint', '@nuxtjs/i18n', 'shadcn-nuxt'],
+  css: ['~/assets/css/tailwind.css'],
   vite: {
     plugins: [
-      tailwindcss(),
-    ],
-  },
-
-  modules: [
-    'shadcn-nuxt',
-    '@nuxtjs/color-mode',
-  ],
-  colorMode: {
-    classSuffix: ''
+        // @ts-ignore
+        tailwindcss(),
+    ]
   },
   shadcn: {
     /**
@@ -32,5 +25,5 @@ export default defineNuxtConfig({
      * @default "@/components/ui"
      */
     componentDir: '@/components/ui'
-  },
+  }
 })

@@ -1,7 +1,11 @@
-import { drizzle } from 'drizzle-orm/better-sqlite3'
+import { drizzle } from 'drizzle-orm/node-postgres';
+import * as schema from '../database/schema';
 
-const database = drizzle(process.env.DATABASE_URL!);
+const url = `postgresql://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_HOST}:${process.env.DB_PORT}/${process.env.DB_NAME}`;
 
-export function useDrizzle() {
-  return database;
+const database = drizzle(url, {schema});
+
+export function useDrizzle()
+{
+    return database;
 }

@@ -1,31 +1,28 @@
-<script lang="ts">
-export const description = "An inset sidebar with secondary navigation."
-export const iframeHeight = "800px"
-</script>
-
-<script setup lang="ts">
-import AppSidebar from "@/components/AppSidebar.vue"
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar"
-</script>
-
 <template>
-  <SidebarProvider>
-    <AppSidebar />
-    <SidebarInset>
-      <header class="flex h-16 shrink-0 items-center gap-2">
-        <div class="flex items-center gap-2 px-4">
-          <SidebarTrigger class="-ml-1" />
-          <BreadcrumbNav 
-            :breadcrumbItems="[{ label: 'Home', url: '#' }, { label: 'Library', url: '#' }]"
-            currentPage="Data"
-          />
-        </div>
-      </header>
-      <slot />
-    </SidebarInset>
-  </SidebarProvider>
+  <div class="bg-black text-white min-h-screen flex flex-col justify-between items-center">
+    <!-- sidebar + content -->
+    <div class="w-full flex flex-col md:flex-row">
+      <!-- sidebar -->
+      <div class="w-full md:w-1/10 px-4 py-8 h-screen">
+        <h1 class="text-2xl font-bold mb-4 ps-4">Pixelware<span class="text-red-500">.</span></h1>
+        <ul class="space-y-2">
+          <li>
+            <SidebarLink to="/users">Users</SidebarLink>
+          </li>
+          <li>
+            <SidebarLink to="/products">Products</SidebarLink>
+          </li>
+          <li>
+            <SidebarLink to="/orders">Orders</SidebarLink>
+          </li>
+        </ul>
+      </div>
+      <!-- content -->
+      <div class="w-full md:w-9/10 m-4 ml-0 rounded-xl bg-neutral-950 p-6">
+        <slot />
+      </div>
+    </div>
+  </div>
 </template>
+<script setup lang="ts">
+</script>
